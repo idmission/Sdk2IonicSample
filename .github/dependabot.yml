@@ -1,0 +1,26 @@
+# Dependabot for this public SDK sample (runs weekly, after the org security scan).
+# Security fixes: all open alerts come as ONE grouped PR.
+# Version updates: minor/patch bumps grouped into one weekly PR. Major versions
+# (Angular, Ionic, Capacitor, ...) are skipped: do them as a planned upgrade.
+version: 2
+updates:
+- package-ecosystem: npm
+  directory: "/"
+  schedule:
+    interval: weekly
+    day: monday
+  open-pull-requests-limit: 5
+  groups:
+    security-fixes:
+      applies-to: security-updates
+      patterns:
+      - "*"
+    minor-and-patch:
+      applies-to: version-updates
+      update-types:
+      - minor
+      - patch
+  ignore:
+  - dependency-name: "*"
+    update-types:
+    - version-update:semver-major
