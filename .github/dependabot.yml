@@ -1,7 +1,11 @@
-# Dependabot for this public SDK sample (runs weekly, after the org security scan).
-# Security fixes: all open alerts come as ONE grouped PR.
-# Version updates: minor/patch bumps grouped into one weekly PR. Major versions
-# (Angular, Ionic, Capacitor, ...) are skipped: do them as a planned upgrade.
+# Dependabot for this public SDK sample: SECURITY UPDATES ONLY.
+# Security fixes: all open alerts in a manifest come as ONE grouped PR, raised after
+# the org's weekly security scan (needs Settings > Code security > Dependabot
+# security updates = on).
+# Version updates are turned off (open-pull-requests-limit: 0): routine
+# dependency upgrades are done manually as planned upgrades.
+# The ignore rules below still stop Dependabot from moving React Native / Expo /
+# React (and every package's major version) inside a PR.
 version: 2
 updates:
 - package-ecosystem: npm
@@ -9,17 +13,12 @@ updates:
   schedule:
     interval: weekly
     day: monday
-  open-pull-requests-limit: 5
+  open-pull-requests-limit: 0
   groups:
     security-fixes:
       applies-to: security-updates
       patterns:
       - "*"
-    minor-and-patch:
-      applies-to: version-updates
-      update-types:
-      - minor
-      - patch
   ignore:
   - dependency-name: "*"
     update-types:
